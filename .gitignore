@@ -1,0 +1,13 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.venv/
+.vercel/
+.env
+.env.*
+!.env.example
+# Copied from node_modules on every build
+frontend/public/wasm/
+# Recorded hand data stays on your computer
+ml/data/*.json

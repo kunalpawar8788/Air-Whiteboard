@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hind', system-ui, sans-serif;
+  --font-hand: 'Kalam', cursive;
+  --color-ground: #16302a;
+  --color-slate: #1f4239;
+  --color-frame: #8a6240;
+  --color-chalk: #f3f1e7;
+  --color-ink: #ffd966;
+  --color-mint: #9be3b4;
+  --color-coral: #ffab98;
+}
+
+@layer base {
+  body {
+    background: var(--color-ground);
+    color: var(--color-chalk);
+  }
+  strong {
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@utility btn {
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-chalk) 45%, transparent);
+  padding: 0.25rem 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background: var(--color-slate);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-main {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-ground);
+  font-weight: 600;
+  &:hover:not(:disabled) {
+    background: var(--color-chalk);
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-chalk) 45%, transparent);
+  background: var(--color-slate);
+  padding: 0.25rem 0.875rem;
+  font-size: 1.125rem;
+}
+
+/* After KaTeX's own styles, which leave a large gap around each line. */
+.katex-display.katex-display {
+  margin: 0.4em 0;
+}
